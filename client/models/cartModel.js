@@ -4,15 +4,15 @@ const totalPriceDiv = document.querySelector('#total-price');
 const tableBody = document.querySelector('.table tbody');
 
 const removeFromCart = (bookId, userId) => {
-    const row = $(this).closest('tr');
     $.ajax({
         url: baseUrl + '/cart/removeFromCart',
         type: 'POST',
         data: {bookId, userId},
         success: function (cart) {
-            row.remove();
             alert('Book removed from cart successfully!');
-            window.location = 'orderSuccess.html';
+            // Stay on the cart: reload so rows, quantities, total and the
+            // navbar count all reflect the server's updated cart.
+            window.location.reload();
         },
         error: function (error) {
             console.error('Error removing book from cart:', error);
