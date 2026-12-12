@@ -3,11 +3,13 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>StoicReads</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StoicReads - an online bookstore</title>
   <link rel="shortcut icon" href="../images/stoicIcon.svg" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/bootStrap.css">
   <link rel="stylesheet" href="../styles/index.css">
 </head>
@@ -18,12 +20,14 @@
   <div class="container-fluid header-container">
     <div class="middle-header">
       <header>
-        <h1>Welcome to Stoic Reads book store!<br>browse books from our collections</h1>
+        <h1>Welcome to Stoic Reads.<br><em>Browse books from our collections.</em></h1>
+        <p class="hero-lede">Fiction, philosophy and everything between. Pick up something worth reading slowly.</p>
+        <a class="hero-cta" href="#books-list-container">Browse the shelves</a>
       </header>
     </div>
-    <div>
+    <figure class="hero-figure">
       <canvas id="bookCanvas" width="500" height="400"></canvas>
-    </div>
+    </figure>
   </div>
 </section>
 <section id="books-list-container">
@@ -33,7 +37,7 @@
   <div>
     <p id="authorVideos-link">Interested in the minds behind the books? <a href="authorVideos.html">Check out our author interviews.</a></p>
   </div>
-  <p>&copy; 2023 Online Store. All rights reserved.</p>
+  <p>&copy; 2026 StoicReads. All rights reserved.</p>
 </footer>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
