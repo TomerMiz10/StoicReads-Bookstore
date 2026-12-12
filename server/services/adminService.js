@@ -32,14 +32,12 @@ const createBook = async (title, author, price, quantity, bookURL) => {
 
         const genre = bookDetails.volumeInfo.categories && bookDetails.volumeInfo.categories[0] ? bookDetails.volumeInfo.categories[0] : "Novel";
 
-        let imageURL;
-
-        try {
-            imageURL = await extractBookCoverImage(title, author);
-            if (!imageURL) imageURL = bookDetails.volumeInfo.imageLinks.thumbnail
-        } catch (err) {
-            imageURL = bookDetails.volumeInfo.imageLinks.thumbnail;
-        }
+        // Prefer the cover from the Google Books record the admin picked (always
+        // reachable); the old Heroku cover API is only a fallback. Cover URLs are
+        // upgraded to https so browsers don't block them as mixed content.
+        let imageURL = bookDetails.volumeInfo.imageLinks?.thumbnail;
+        if (!imageURL) imageURL = await extractBookCoverImage(title, author);
+        if (imageURL) imageURL = imageURL.replace(/^http:\/\//, 'https://');
 
         const bookID = Number(await generateUniqueRandomID());
 
