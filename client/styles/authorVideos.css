@@ -1,57 +1,97 @@
+/* StoicReads – author videos
+   Interview videos in a single reading column, facts set as a margin note. */
 
-
-@font-face {
-    font-family: 'storeFont';
-    src: url('../styles/PacificNorthwestRough-NormalMed.ttf') format('truetype');
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    color: #8a5a2d!important;
-    overflow-x: hidden;
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-}
-
-h1, h2, h3 {
-    font-family: 'storeFont', fallbackFont, sans-serif;
-    margin-bottom: 1rem;
-    text-align: center;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
+    overflow-x: hidden;
 }
 
 .container {
-    color: #8a5a2d!important;
-    max-width: 1200px;
-    margin: auto;
-    padding: 1rem;
-    text-align: center;
-}
-
-.video-wrapper, aside {
-    max-width: 800px;
-    margin: 0 auto 2rem;
-}
-
-video {
-    max-width: 100%;
-    border: 1px solid #8a5a2d;
-    display: block;
+    max-width: 50rem;
     margin: 0 auto;
-}
-
-aside {
-    background-color: #f5e9da!important;
-    padding: 1rem;
-    border-radius: 8px;
+    padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 3rem;
     text-align: left;
 }
 
-h3 {
-    font-size: 1.2em;
+h1, h2, h3 {
+    font-family: var(--display);
+    color: var(--ink);
+    text-align: left;
 }
 
-p {
-    font-size: 1em;
-    margin-bottom: 1rem;
+h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.video-wrapper {
+    margin: 0 0 2.5rem;
+}
+
+.video-wrapper h2 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1.15;
+}
+
+video {
+    display: block;
+    width: 100%;
+    max-height: 28rem;
+    background: var(--ink);
+    border: 1px solid var(--bronze);
+}
+
+video:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+}
+
+/* Facts: a margin note with a bronze rule */
+aside {
+    margin: 3rem 0 0;
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    background: transparent !important;
+    border: 0;
+    border-left: 3px solid var(--bronze);
+    border-radius: 0;
+    text-align: left;
+}
+
+aside h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+aside p {
+    margin: 0 0 0.75rem;
+    max-width: 38rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+aside i {
+    color: var(--ink);
 }

@@ -1,41 +1,92 @@
-/* Header styling */
+/* StoicReads – store locations
+   Page title, three city choices, then the map on a plate. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
+}
+
 header {
-    color: #8a5a2d;
-    text-align: center;
-    padding: 20px;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 4vw, 3rem) 1.25rem 0;
+    text-align: left;
 }
 
 header h1 {
-    margin: 0;
-    font-size: 2em;
+    margin: 0 !important;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
 }
 
-/* Main content */
 main {
-    background-color: #ffffff;
-    color: #333333;
-    padding: 20px;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0 1.25rem 3rem;
+    background-color: transparent;
+    color: var(--ink);
 }
 
+/* City choices */
 .options {
-    margin-bottom: 20px;
+    margin: 1.25rem 0 1.75rem !important;
+    text-align: left !important;
 }
 
-/* Buttons */
-.btn-primary {
-    background-color: #8a5a2d!important;
-    border-color: #8a5a2d!important;
-    color: #ffffff!important;
+.location_btn {
+    margin: 0 0.5rem 0.5rem 0;
+    padding: 0.55rem 1.4rem;
+    background-color: transparent !important;
+    border: 1px solid var(--bronze-dark) !important;
+    border-radius: 2px;
+    color: var(--bronze-dark) !important;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.btn-primary:hover {
-    background-color: #654321;
-    border-color: #654321;
+.location_btn:hover,
+.location_btn:focus,
+.location_btn:active {
+    background-color: var(--ink) !important;
+    border-color: var(--ink) !important;
+    color: var(--parchment) !important;
 }
 
-/* Map container */
+.location_btn:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* Map on a plate */
 #map {
-    width: 60%;
-    height: 500px;
-    border: 3px solid #654321;
+    width: calc(100% - 12px);
+    height: clamp(320px, 60vh, 520px);
+    margin: 0 !important;
+    border: 1px solid var(--bronze);
+    box-shadow: 12px 12px 0 var(--parchment-deep);
+    background-color: var(--parchment-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .location_btn {
+        transition: none;
+    }
 }
