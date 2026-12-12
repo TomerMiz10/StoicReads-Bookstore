@@ -1,93 +1,167 @@
+/* StoicReads – navbar
+   Same reading-room language as the home page: parchment bar, ink text,
+   bronze rule. Tokens are repeated here because this file is loaded on every
+   page, including ones that don't load index.css. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
 .bg-custom {
-    background-color: #e3c29a;
+    background-color: var(--parchment);
+    border-bottom: 1px solid var(--bronze);
+    font-family: var(--body);
 }
 
 .brand-icon {
     width: 200px;
     height: 80px;
+    object-fit: contain;
 }
 
-.navbar-nav .nav-link.fs-3, .material-icons {
-    color: #8a5a2d;
+/* ---------- Links and icons ---------- */
+
+.navbar-nav .nav-link,
+.material-icons {
+    color: var(--bronze-dark);
 }
 
-.navbar-nav .dropdown-toggle {
-    color: #8a5a2d;
+.navbar-nav .nav-link {
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: color 0.2s ease;
 }
 
-.nav-item.dropdown .nav-link.dropdown-toggle {
-    color: #8a5a2d;
-}
-
-.navbar-nav .nav-link.fs-3:hover, .navbar-nav .nav-link:hover .material-icons {
-    color: #654321;
-}
-
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:hover .material-icons,
 .navbar-nav .dropdown-toggle:hover {
-    color: #654321;
+    color: var(--ink);
 }
 
-.nav-item.dropdown .nav-link.dropdown-toggle:hover {
-    color: #654321;
-}
-
-#location .material-icons {
-    vertical-align: middle;
-    margin-top: 12px;
+.navbar-nav .nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+#search-btn:focus-visible,
+#search-input:focus-visible,
+.custom-select:focus-visible,
+.navbar-brand:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+    box-shadow: none;
 }
 
 .material-icons {
-    position: relative;  /* Needed to position the tooltip */
-    cursor: pointer;  /* Change cursor style on hover */
+    position: relative;
+    font-size: 24px;
+    vertical-align: middle;
 }
 
-.material-icons:hover::after {
+/* Icon label: shown on hover and on keyboard focus */
+.nav-link:hover .material-icons::after,
+.nav-link:focus-visible .material-icons::after {
     content: attr(data-tooltip);
     position: absolute;
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    background-color: #654321;
-    color: white;
-    padding: 4px;
-    border-radius: 5px;
+    margin-top: 6px;
+    padding: 4px 8px;
+    background-color: var(--ink);
+    color: var(--parchment);
+    border-radius: 2px;
     white-space: nowrap;
     z-index: 10;
-    font-size: 1em;
+    font-family: var(--body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0;
 }
 
+.dropdown-menu {
+    background-color: var(--parchment);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    font-family: var(--body);
+}
+
+.dropdown-item {
+    color: var(--ink);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: var(--parchment-deep);
+    color: var(--ink);
+}
+
+.navbar-toggler {
+    border-color: var(--bronze);
+}
+
+/* ---------- Search ---------- */
+
 .search-components {
-    margin-right: 250px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-grow: 1;
     flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 1rem;
 }
 
 .custom-select {
     width: 180px;
-    border-radius: 20px;
-    border: 1px solid #8a5a2d;
+    border-radius: 2px;
+    border: 1px solid var(--bronze);
+    background-color: #fbf6ec;
+    color: var(--ink);
+    font-family: var(--body);
 }
 
 .search-bar {
-    margin-left: 10px;
+    margin-left: 0;
 }
 
 #search-input {
-    margin-right: 10px;
     width: 400px;
-    border-radius: 20px;
-    border-left: none;
+    max-width: 100%;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--bronze);
+    border-radius: 2px 0 0 2px;
+    background-color: #fbf6ec;
+    color: var(--ink);
+    font-family: var(--body);
+}
+
+#search-input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
 }
 
 #search-btn {
-    border: 2px solid #e3c29a;
-    background-color: #8a5a2d;
-    width: 100%;
-    border-radius: 20px;
+    border: 1px solid var(--ink);
+    background-color: var(--ink);
+    color: var(--parchment);
+    border-radius: 0 2px 2px 0;
+    transition: background-color 0.2s ease;
 }
+
+#search-btn:hover {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+}
+
+/* ---------- Cart ---------- */
 
 .cart-btn {
     width: 40px;
@@ -95,26 +169,16 @@
 }
 
 .badge-primary {
-    background-color: #8a5a2d;
+    background-color: var(--bronze-dark);
+    color: var(--parchment);
     margin-right: 20px;
 }
 
-.material-icons {
-    font-size: 24px;
-    vertical-align: middle;
-}
+/* ---------- Responsive ---------- */
 
 @media (min-width: 1150px) and (max-width: 1680px) {
-    .search-components {
-        margin-right: 150px;
-    }
-
     #search-input {
         width: 300px;
-    }
-
-    .search-bar{
-        width:60%!important;
     }
 
     .brand-icon {
@@ -128,46 +192,32 @@
         flex-direction: column;
         align-items: flex-start;
     }
-    .custom-select, #search-input {
+
+    .custom-select,
+    #search-input {
         width: 100%;
-        max-width: 200px;
+        max-width: 240px;
     }
 
-    .search-bar{
-        width: 60%;
-    }
-
-    #search-btn {
-        width: 100%;
-        max-width: 200px;
-    }
-    .fs-3 {
-        font-size: 1rem;
-    }
     .material-icons {
-        font-size: 18px;
+        font-size: 20px;
     }
 }
 
-
-@media screen and (max-width: 840px) {
-    .search-components {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .custom-select, #search-input {
-        width: 100%;
-        max-width: 100px;
+@media screen and (max-width: 575px) {
+    .brand-icon {
+        width: 140px;
+        height: 56px;
     }
 
+    .badge-primary {
+        margin-right: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar-nav .nav-link,
     #search-btn {
-        width: 100%;
-        max-width: 200px;
-    }
-    .fs-3 {
-        font-size: 1rem;
-    }
-    .material-icons {
-        font-size: 18px;
+        transition: none;
     }
 }
