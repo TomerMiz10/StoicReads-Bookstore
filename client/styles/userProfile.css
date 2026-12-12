@@ -1,53 +1,109 @@
+/* StoicReads – user profile
+   Reading-room look: paper cards with a bronze rule under a serif heading. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
 body {
-    background-color: #f5e9da;
-    font-family: Arial, sans-serif;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
 }
 
 .container {
-    margin: 20px;
+    max-width: 52rem;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
 }
 
-/* Card Styles */
+.container.mt-5 {
+    margin-top: clamp(1.5rem, 4vw, 3rem) !important;
+}
+
+/* Cards */
 .card {
-    border: 1px solid #8a5a2d;
-    border-radius: 12px;
-    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    box-shadow: none;
 }
 
 .card-header {
-    background-color: #8a5a2d!important;
-    color: #f5e9da;
-    font-size: 1.4em;
-    text-align: center;
+    padding: 1rem 1.5rem;
+    background-color: transparent !important;
+    border-bottom: 1px solid var(--bronze);
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: left;
 }
 
 .card-body {
-    background-color: #f5e9da;
-    color: #8a5a2d;
-    margin: 20px;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    background-color: transparent;
+    color: var(--ink);
 }
 
 .card-title {
-    font-size: 1.2em;
+    font-family: var(--display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
 }
 
 .card-text {
-    color: #8a5a2d;
+    color: var(--ink-soft);
 }
 
-.mt-5 {
-    margin-top: 30px;
+/* Individual orders, nested inside the "Your Orders" card */
+#orders-list .card {
+    background-color: var(--parchment);
+    border-left: 3px solid var(--bronze);
 }
 
-/* Adding responsiveness */
+#orders-list .card-body {
+    padding: 1rem 1.25rem;
+}
+
+#orders-list .card-body p {
+    margin-bottom: 0.35rem;
+}
+
+#orders-list .card-body ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.2rem;
+    color: var(--ink-soft);
+}
+
+#orders-list > p {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
 @media screen and (max-width: 768px) {
-    .card {
-        margin: 10px;
+    .card-header {
+        font-size: 1.4rem;
     }
-    .card-header, .card-body {
-        padding: 15px;
+
+    .card-header,
+    .card-body {
+        padding: 1rem;
     }
+
     .card-title {
-        font-size: 1em;
+        font-size: 1.2rem;
     }
 }

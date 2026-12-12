@@ -1,0 +1,179 @@
+/* StoicReads – login and signup
+   One shared sheet for both forms. The form sits on a paper sheet with an
+   offset bronze outline, the same motif as the home page plate. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --error: #9b2c1f;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
+}
+
+/* Back link */
+.nav-link {
+    display: inline-block;
+    margin: 0.75rem 0 0 1rem;
+    padding: 0.4rem 0.5rem;
+    color: var(--bronze-dark) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-link:hover {
+    color: var(--ink) !important;
+}
+
+/* Paper sheet */
+.container {
+    position: relative;
+    max-width: 30rem;
+    margin: clamp(1rem, 4vw, 3rem) auto 3rem;
+    padding: clamp(1.5rem, 5vw, 2.75rem);
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 12px -12px -12px 12px;
+    border: 1px solid var(--bronze);
+    z-index: -1;
+}
+
+.container .row {
+    margin-top: 0 !important;
+}
+
+.container [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+h2.text-center {
+    margin-bottom: 1.75rem !important;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+/* Fields */
+.form-group label {
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.form-control {
+    height: auto;
+    padding: 0.6rem 0.75rem;
+    background-color: #fff;
+    border: 1px solid var(--bronze);
+    border-radius: 2px;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+}
+
+.form-control::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.8;
+}
+
+.form-control:focus {
+    border-color: var(--bronze-dark);
+    outline: 3px solid var(--bronze);
+    outline-offset: 1px;
+    box-shadow: none;
+}
+
+.text-danger {
+    min-height: 1.2em;
+    margin: 0.3rem 0 0;
+    font-size: 0.9rem;
+    color: var(--error) !important;
+}
+
+/* Submit */
+.btn-primary {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+}
+
+.btn-primary:focus,
+.btn-primary:focus-visible {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* Switch-page link */
+.container .text-center.mt-3 p {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.container .text-center a {
+    color: var(--bronze-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.container .text-center a:hover {
+    color: var(--ink);
+}
+
+.container .text-center a:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+    .container {
+        margin-right: 1.5rem;
+        margin-left: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-primary {
+        transition: none;
+    }
+}
