@@ -1,34 +1,203 @@
+/* StoicReads – cart
+   Set like a ledger: ruled rows with no boxed grid, prices aligned right,
+   the total and the one primary action closing the page. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --danger: #8f2a1d;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
 body {
-    background-color: white;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
 }
 
 .container {
-    background-color: #f5e9da;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
+    max-width: 56rem;
+    margin-bottom: 3rem;
+    padding: 0 1.25rem;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
 }
 
-.table-bordered {
-    border-color: #3f2617 !important;
-    border: 5px;
-}
-
-.table-bordered th, .table-bordered td{
-    border-color: #3f2617 !important;
-    border: 5px;
-}
-
-.table thead th {
-    background-color: #8B4513;
-    color: white;
+.container.mt-5 {
+    margin-top: clamp(1.5rem, 4vw, 3rem) !important;
 }
 
 h2 {
-    color: #8B4513;
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+/* ---------- Table ---------- */
+
+.table {
+    margin-top: 1.5rem !important;
+    color: var(--ink);
+    background: transparent;
+}
+
+.table-bordered,
+.table-bordered th,
+.table-bordered td {
+    border: 0 !important;
+}
+
+.table thead th {
+    padding: 0.6rem 0.75rem;
+    background-color: transparent;
+    border-bottom: 2px solid var(--bronze) !important;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+    vertical-align: bottom;
+}
+
+.table td {
+    padding: 1rem 0.75rem;
+    border-bottom: 1px solid var(--line) !important;
+    vertical-align: middle;
+}
+
+.table tbody td:first-child {
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.table tbody td:nth-child(2) {
+    color: var(--ink-soft);
+}
+
+/* Quantity centered, money and action on the right edge */
+.table th:nth-child(3),
+.table td:nth-child(3) {
+    text-align: center;
+}
+
+.table th:nth-child(4),
+.table td:nth-child(4),
+.table th:nth-child(5),
+.table td:nth-child(5) {
+    text-align: right;
+}
+
+.table td:nth-child(3),
+.table td:nth-child(4) {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Remove: quiet until hovered, so Purchase stays the one loud action */
+.remove-from-cart {
+    padding: 0.3rem 0.75rem;
+    background: transparent;
+    border: 1px solid var(--danger);
+    border-radius: 2px;
+    color: var(--danger);
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.remove-from-cart:hover {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: var(--parchment);
+}
+
+.remove-from-cart:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+/* ---------- Total and purchase ---------- */
+
+.text-right.mt-3 {
+    margin-top: 1.25rem !important;
 }
 
 #total-price {
-    color: #8B4513;
-    font-size: 1.5em;
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.purchase-button-container {
+    margin-top: 1.25rem;
+    text-align: right;
+}
+
+.btn-purchase {
+    padding: 0.8rem 2.5rem;
+    background-color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.btn-purchase:hover,
+.btn-purchase:active {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+}
+
+.btn-purchase:focus,
+.btn-purchase:focus-visible {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+    .table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .table td:first-child {
+        white-space: normal;
+        min-width: 10rem;
+    }
+
+    .purchase-button-container {
+        text-align: center;
+    }
+
+    .btn-purchase {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .remove-from-cart,
+    .btn-purchase {
+        transition: none;
+    }
 }

@@ -1,40 +1,281 @@
+/* StoicReads – book page
+   The book is set like a title page: cover on a plate with the offset bronze
+   outline, serif title, then the details in plain reading text. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
 body {
-    background-color: #f4f1ea;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
 }
 
-.container {
-    background-color: #ead9c2;
-    border-radius: 15px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 10px;
+h1, h2, h5 {
+    font-family: var(--display);
+    color: var(--ink);
 }
 
-h1, h2 {
-    color: #8B4513;
+/* ---------- Book details ---------- */
+
+section.py-5 > .container {
+    max-width: 64rem;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 1.25rem;
+}
+
+/* Cover plate */
+section.py-5 .row > .col-md-6:first-child {
+    position: relative;
+    max-width: 22rem;
+    margin: 0 auto 2.5rem;
+}
+
+section.py-5 .row > .col-md-6:first-child::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 1px solid var(--bronze);
+    z-index: 0;
+}
+
+#bookImage {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background: var(--parchment-deep);
+    box-shadow: 0 24px 40px -18px rgba(43, 33, 24, 0.45);
+}
+
+#bookTitle {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
 }
 
 p.lead {
-    color: #333;
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
 }
 
-.btn-outline-dark {
-    border-color: #8B4513;
-    color: #8B4513;
+p.lead b {
+    font-weight: 600;
+    color: var(--ink);
 }
 
-.btn-outline-dark:hover {
-    background-color: #8B4513;
-    color: white;
+#bookAuthor {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    color: var(--bronze-dark);
 }
 
+#bookAuthor b {
+    font-family: var(--body);
+    font-size: 1.05rem;
+}
+
+#bookDescription {
+    max-width: 38rem;
+    line-height: 1.7;
+}
+
+#bookPrice {
+    margin: 1.25rem 0 1.5rem;
+    font-family: var(--display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+#bookPrice b {
+    font-family: var(--body);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+/* Add to cart */
+#add-to-cart-btn {
+    padding: 0.75rem 2rem;
+    background-color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+#add-to-cart-btn:hover {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+}
+
+#add-to-cart-btn:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+/* Stock text: the script sets an inline green or red, so match on that and
+   swap in darker shades that keep contrast on parchment. */
 #stock-status {
-    color: green;
-    font-size: 1.2em;
+    margin: 0.75rem 0 0;
+    font-size: 1rem;
+    font-weight: 600;
 }
+
+#stock-status[style*="green"] {
+    color: #2f5d2a !important;
+}
+
+#stock-status[style*="red"],
+#stock-status.out-of-stock {
+    color: #9b2c1f !important;
+}
+
+/* ---------- Related books ---------- */
+
+section.bg-light {
+    margin-top: 1rem;
+    background-color: var(--parchment-deep) !important;
+    border-top: 1px solid var(--line);
+}
+
+section.bg-light > .container {
+    max-width: 64rem;
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+section.bg-light h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 600;
+}
+
+#related-products-container .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#related-products-container .card:hover {
+    border-color: var(--bronze);
+    box-shadow: 4px 4px 0 var(--line);
+}
+
+/* Cover plate: the template's unquoted src drops the img class when a cover
+   is empty, so style the link's children rather than .card-img-top. */
+#related-products-container .card > a {
+    display: block;
+}
+
+#related-products-container .card > a > div {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, rgba(43, 33, 24, 0.18) 0 4px, transparent 4px 10px),
+        var(--parchment);
+}
+
+#related-products-container .card > a > div img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#related-products-container .card > a:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: -3px;
+}
+
+#related-products-container .card-body {
+    border-top: 1px solid var(--line);
+    padding: 1rem !important;
+}
+
+#related-products-container .card-body h5 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* ---------- Footer ---------- */
 
 .footer-container {
-    text-shadow: 1px 1px 1px #8a5a2d;
-    background-color: #e3c29a;
+    margin-top: 0;
+    padding: 2.5rem 1rem;
+    background-color: var(--ink);
+    color: var(--parchment-deep);
     text-align: center;
-    padding: 2%;
+    text-shadow: none;
+    font-size: 0.95rem;
+}
+
+.footer-container p {
+    margin: 0.4rem 0;
+}
+
+.footer-container a {
+    color: #e3c29a;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-container a:hover {
+    color: #fff;
+}
+
+.footer-container a:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 768px) {
+    section.py-5 .row > .col-md-6:first-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    section.py-5 .row > .col-md-6:first-child {
+        max-width: 16rem;
+        margin-left: 1rem;
+        margin-right: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #add-to-cart-btn,
+    #related-products-container .card {
+        transition: none;
+    }
 }
