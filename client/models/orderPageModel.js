@@ -2,7 +2,10 @@ const urlParams = new URLSearchParams(window.location.search);
 const bookId = urlParams.get('id');
 const book_id = urlParams.get('_id');
 const baseUrl = 'http://localhost:3000';
-const userId = urlParams.get('userId');
+// The logged-in user is read from the auth cookie (see loadCurrentUser), not
+// trusted from the URL: the home page builds its book links before its own
+// auth check has finished, so the userId in the link is often empty.
+let userId = urlParams.get('userId') || '';
 const welcomeMessage = $('#welcome-message');
 let book = {};
 let recommendedBooks = [];
@@ -90,10 +93,25 @@ const updateStockStatus = () => {
   });
 };
 
+const loadCurrentUser = async () => {
+    try {
+        const response = await fetch(baseUrl + '/auth/status', {
+            method: 'GET',
+            credentials: 'include'
+        });
+        const data = await response.json();
+        userId = data.status ? data.userId : '';
+    } catch (error) {
+        console.error('Failed to check login status:', error);
+        userId = '';
+    }
+};
+
 const addToCart = () => {
-    if(userId === ''){
+    if(!userId){
         alert('You must be logged in to order a book!');
         window.location.href = 'login.html';
+        return;
     }
     $.ajax({
         url: baseUrl + '/cart/addToCart',
@@ -104,7 +122,7 @@ const addToCart = () => {
             window.location.reload();
         },
         error: function (error) {
-            const errorMessage = error.response.JSON.message;
+            const errorMessage = (error.responseJSON && error.responseJSON.message) || '';
             errorMessage.includes('out of stock') ? alert('Book is out of stock') : alert('Error adding book to cart. Please try again.');
         }
     });
@@ -134,7 +152,10 @@ const logOut = () => {
 };
 
 
-window.addEventListener('load', renderSpecificBookDetails);
+window.addEventListener('load', async () => {
+    await loadCurrentUser();
+    renderSpecificBookDetails();
+});
 
 
 
