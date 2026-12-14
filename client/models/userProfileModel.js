@@ -22,8 +22,9 @@ const renderHistory = async (userID) => {
         ordersList.appendChild(noOrders);
         return;
     }
-    console.log('orders', orders)
-    for (const order of orders) {
+    // Newest order first
+    const newestFirst = [...orders].sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+    for (const order of newestFirst) {
         const orderDiv = document.createElement('div');
         orderDiv.className = 'card mt-3';
 
@@ -31,7 +32,11 @@ const renderHistory = async (userID) => {
         orderBody.className = 'card-body';
 
         const orderDate = document.createElement('p');
-        orderDate.textContent = 'Order Date: ' + new Date(order.orderDate).toLocaleDateString();
+        // Date and time, so several orders placed on the same day can be told apart
+        orderDate.textContent = 'Order Date: ' + new Date(order.orderDate).toLocaleString([], {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        });
         orderBody.appendChild(orderDate);
 
         const orderTotal = document.createElement('p');
