@@ -6,4 +6,5 @@ cartRoute.post("/addToCart", cartController.addToCart);
 cartRoute.get('/getCart/:userId', cartController.getOneUserCart);
 cartRoute.post('/removeFromCart', cartController.removeFromCart);
 cartRoute.put('/clearCart', cartController.clearCart);
+cartRoute.post('/emptyCart', cartController.emptyCart);
 module.exports = cartRoute;

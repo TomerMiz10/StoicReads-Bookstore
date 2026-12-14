@@ -20,6 +20,24 @@ const removeFromCart = (bookId, userId, silent = false) => {
         }
     });
 };
+// Clear cart: remove every book at once. The server also returns all copies to
+// the shop's stock (unlike /cart/clearCart, which is used after a purchase).
+const emptyCart = (userId) => {
+    if (!confirm('Remove all books from your cart?')) return;
+    $.ajax({
+        url: baseUrl + '/cart/emptyCart',
+        type: 'POST',
+        data: {userId},
+        success: function () {
+            window.location.reload();
+        },
+        error: function (error) {
+            console.error('Error emptying cart:', error);
+            alert('Error emptying the cart. Please try again.');
+        }
+    });
+};
+
 // Plus button: add one more copy through the same endpoint the book page uses.
 const addOneToCart = (bookId, userId) => {
     $.ajax({
@@ -134,6 +152,13 @@ function createPurchaseButton(userId, cartItems) {
     purchaseButton.classList.add('btn', 'btn-primary', 'btn-purchase');
     purchaseButton.type = 'button';
     purchaseButton.addEventListener('click', () =>  handlePurchase(userId, cartItems));
+    const clearButton = document.createElement('button');
+    clearButton.textContent = "Clear cart";
+    clearButton.classList.add('btn', 'btn-clear-cart');
+    clearButton.type = 'button';
+    clearButton.addEventListener('click', () => emptyCart(userId));
+
+    purchaseButtonContainer.appendChild(clearButton);
     purchaseButtonContainer.appendChild(purchaseButton);
 
     document.querySelector('#total-price').after(purchaseButtonContainer);
