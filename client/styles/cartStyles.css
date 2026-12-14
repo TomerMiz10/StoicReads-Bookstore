@@ -103,6 +103,43 @@ h2 {
     font-variant-numeric: tabular-nums;
 }
 
+/* Quantity stepper: minus, count, plus */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.qty-value {
+    min-width: 1.5ch;
+    text-align: center;
+    font-weight: 600;
+}
+
+.qty-btn {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--bronze-dark);
+    border-radius: 2px;
+    color: var(--bronze-dark);
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--parchment);
+}
+
+.qty-btn:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+}
+
 /* Remove: quiet until hovered, so Purchase stays the one loud action */
 .remove-from-cart {
     padding: 0.3rem 0.75rem;
@@ -197,6 +234,7 @@ h2 {
 
 @media (prefers-reduced-motion: reduce) {
     .remove-from-cart,
+    .qty-btn,
     .btn-purchase {
         transition: none;
     }

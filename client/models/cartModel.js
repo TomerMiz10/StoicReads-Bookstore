@@ -3,13 +3,13 @@ const baseUrl = 'http://localhost:3000';
 const totalPriceDiv = document.querySelector('#total-price');
 const tableBody = document.querySelector('.table tbody');
 
-const removeFromCart = (bookId, userId) => {
+const removeFromCart = (bookId, userId, silent = false) => {
     $.ajax({
         url: baseUrl + '/cart/removeFromCart',
         type: 'POST',
         data: {bookId, userId},
         success: function (cart) {
-            alert('Book removed from cart successfully!');
+            if (!silent) alert('Book removed from cart successfully!');
             // Stay on the cart: reload so rows, quantities, total and the
             // navbar count all reflect the server's updated cart.
             window.location.reload();
@@ -20,6 +20,34 @@ const removeFromCart = (bookId, userId) => {
         }
     });
 };
+// Plus button: add one more copy through the same endpoint the book page uses.
+const addOneToCart = (bookId, userId) => {
+    $.ajax({
+        url: baseUrl + '/cart/addToCart',
+        type: 'POST',
+        data: {book_id: bookId, userId},
+        success: function () {
+            window.location.reload();
+        },
+        error: function (error) {
+            const message = (error.responseJSON && error.responseJSON.message) || '';
+            alert(message.includes('out of stock')
+                ? 'No more copies of this book are in stock.'
+                : 'Error adding book to cart. Please try again.');
+        }
+    });
+};
+
+const createQuantityButton = (symbol, label, onClick) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = symbol;
+    button.classList.add('qty-btn');
+    button.setAttribute('aria-label', label);
+    button.addEventListener('click', onClick);
+    return button;
+};
+
 const mapBookToTableRow = (book, userId) => {
     const row = document.createElement('tr');
 
@@ -35,7 +63,17 @@ const mapBookToTableRow = (book, userId) => {
 
     // Quantity - Assuming you pass the quantity within the book object for cart purposes
     const quantityCell = document.createElement('td');
-    quantityCell.textContent = book.quantity;
+    const quantityControl = document.createElement('div');
+    quantityControl.classList.add('qty-control');
+    const quantityValue = document.createElement('span');
+    quantityValue.classList.add('qty-value');
+    quantityValue.textContent = book.quantity;
+    quantityControl.appendChild(createQuantityButton(
+        '−', `Remove one copy of ${book.title}`, () => removeFromCart(book._id, userId, true)));
+    quantityControl.appendChild(quantityValue);
+    quantityControl.appendChild(createQuantityButton(
+        '+', `Add one more copy of ${book.title}`, () => addOneToCart(book._id, userId)));
+    quantityCell.appendChild(quantityControl);
     row.appendChild(quantityCell);
 
     // Price
