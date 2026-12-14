@@ -1,0 +1,153 @@
+/* StoicReads – order success
+   A single paper sheet with the offset bronze outline, like login and signup. */
+
+:root {
+    --parchment: #f4ecde;
+    --parchment-deep: #eadcc3;
+    --paper: #fbf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5c4b3a;
+    --bronze: #8a5a2d;
+    --bronze-dark: #6b4421;
+    --line: rgba(138, 90, 45, 0.28);
+    --display: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
+    --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--parchment);
+    color: var(--ink);
+    font-family: var(--body);
+}
+
+/* Back link */
+.nav-link {
+    display: inline-block;
+    margin: 0.75rem 0 0 1rem;
+    padding: 0.4rem 0.5rem;
+    color: var(--bronze-dark) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.nav-link:hover {
+    color: var(--ink) !important;
+}
+
+.nav-link:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+}
+
+/* Paper sheet. The page markup is a Bootstrap jumbotron, so reset that. */
+.container {
+    position: relative;
+    max-width: 34rem;
+    margin: clamp(1rem, 4vw, 3rem) auto 3rem;
+    padding: clamp(1.5rem, 5vw, 2.75rem);
+    background-color: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 12px -12px -12px 12px;
+    border: 1px solid var(--bronze);
+    z-index: -1;
+}
+
+.container .jumbotron {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    text-align: left !important;
+}
+
+.container h1 {
+    margin-bottom: 0.75rem;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink);
+}
+
+.container .lead {
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+}
+
+.container hr {
+    margin: 1.5rem 0;
+    border-top: 1px solid var(--bronze);
+}
+
+.container p {
+    color: var(--ink-soft);
+}
+
+/* Actions. Scoped with .container so these win over Bootstrap's .btn rules. */
+.container .btn-primary {
+    padding: 0.7rem 1.6rem;
+    background-color: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 2px;
+    color: var(--parchment);
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.container .btn-primary:hover,
+.container .btn-primary:active {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+}
+
+.container .btn-primary:focus,
+.container .btn-primary:focus-visible {
+    background-color: var(--bronze-dark);
+    border-color: var(--bronze-dark);
+    color: var(--parchment);
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.container .order-links {
+    margin: 1.5rem 0 0;
+}
+
+.container .order-links a {
+    color: var(--bronze-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.container .order-links a:hover {
+    color: var(--ink);
+}
+
+.container .order-links a:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+}
+
+@media (max-width: 575px) {
+    .container {
+        margin-right: 1.5rem;
+        margin-left: 1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .container .btn-primary {
+        transition: none;
+    }
+}
