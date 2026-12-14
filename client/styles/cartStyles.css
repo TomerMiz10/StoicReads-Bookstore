@@ -103,8 +103,49 @@ h2 {
     font-variant-numeric: tabular-nums;
 }
 
+/* Quantity stepper: minus, count, plus */
+.qty-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.qty-value {
+    min-width: 1.5ch;
+    text-align: center;
+    font-weight: 600;
+}
+
+.qty-btn {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--bronze-dark);
+    border-radius: 2px;
+    color: var(--bronze-dark);
+    font-size: 1.15rem;
+    line-height: 1;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.qty-btn:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--parchment);
+}
+
+.qty-btn:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 2px;
+}
+
+/* Button rules below are scoped with .container on purpose: the navbar script injects
+   a second copy of Bootstrap after this stylesheet, and its .btn / .btn-danger /
+   .btn-primary rules (including .btn:focus { outline: 0 }) would otherwise win
+   at equal specificity. */
 /* Remove: quiet until hovered, so Purchase stays the one loud action */
-.remove-from-cart {
+.container .remove-from-cart {
     padding: 0.3rem 0.75rem;
     background: transparent;
     border: 1px solid var(--danger);
@@ -114,13 +155,13 @@ h2 {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.remove-from-cart:hover {
+.container .remove-from-cart:hover {
     background-color: var(--danger);
     border-color: var(--danger);
     color: var(--parchment);
 }
 
-.remove-from-cart:focus-visible {
+.container .remove-from-cart:focus-visible {
     outline: 3px solid var(--bronze);
     outline-offset: 2px;
     box-shadow: none;
@@ -140,11 +181,38 @@ h2 {
 }
 
 .purchase-button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
     margin-top: 1.25rem;
-    text-align: right;
 }
 
-.btn-purchase {
+/* Clear cart: quiet outline like Remove, so Purchase stays the primary action */
+.container .btn-clear-cart {
+    padding: 0.8rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--danger);
+    border-radius: 2px;
+    color: var(--danger);
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container .btn-clear-cart:hover {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: var(--parchment);
+}
+
+.container .btn-clear-cart:focus-visible {
+    outline: 3px solid var(--bronze);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.container .btn-purchase {
     padding: 0.8rem 2.5rem;
     background-color: var(--ink);
     border: 1px solid var(--ink);
@@ -155,15 +223,15 @@ h2 {
     transition: background-color 0.2s ease;
 }
 
-.btn-purchase:hover,
-.btn-purchase:active {
+.container .btn-purchase:hover,
+.container .btn-purchase:active {
     background-color: var(--bronze-dark);
     border-color: var(--bronze-dark);
     color: var(--parchment);
 }
 
-.btn-purchase:focus,
-.btn-purchase:focus-visible {
+.container .btn-purchase:focus,
+.container .btn-purchase:focus-visible {
     background-color: var(--bronze-dark);
     border-color: var(--bronze-dark);
     color: var(--parchment);
@@ -187,17 +255,20 @@ h2 {
     }
 
     .purchase-button-container {
-        text-align: center;
+        flex-direction: column-reverse;
     }
 
-    .btn-purchase {
+    .container .btn-purchase,
+    .container .btn-clear-cart {
         width: 100%;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .remove-from-cart,
-    .btn-purchase {
+    .container .remove-from-cart,
+    .qty-btn,
+    .container .btn-clear-cart,
+    .container .btn-purchase {
         transition: none;
     }
 }

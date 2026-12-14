@@ -128,3 +128,30 @@ module.exports.clearCart = async (req, res) => {
         res.status(500).json({ message: "Error clearing cart" });
     }
 };
+// Empty the whole cart and give every copy back to the shop's stock.
+// (clearCart above is for after a purchase, when the copies are really sold.)
+module.exports.emptyCart = async (req, res) => {
+    const userId = req.body.userId;
+
+    try {
+        // Swap the cart for an empty one and get the previous cart back in one
+        // atomic step, so a double click cannot return the same stock twice.
+        const user = await User.findOneAndUpdate(
+            { _id: userId },
+            { $set: { cart: [] } },
+            { new: false }
+        );
+        if (!user) {
+            return res.status(404).json({ message: "User not found" });
+        }
+
+        await Promise.all(user.cart.map(item =>
+            Book.updateOne({ _id: item.bookId }, { $inc: { quantity: item.quantity } })
+        ));
+
+        res.status(200).json({ message: "Cart emptied" });
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ message: "Error emptying cart" });
+    }
+};
