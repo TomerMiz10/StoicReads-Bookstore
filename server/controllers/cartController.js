@@ -4,12 +4,18 @@ const Book = require("../models/Book");
 module.exports.addToCart = async (req, res) => {
     const userId = req.body.userId;
     const bookId = req.body.book_id;
-    const quantity = req.body.quantity || 1;
+    const quantity = Number(req.body.quantity) || 1;
 
     try {
         const book = await Book.findById(bookId);
         if (!book) {
             return res.status(404).json({message: "Book not found"});
+        }
+
+        // Check the user first, so stock is never taken for a user that does not exist
+        const userExists = await User.exists({_id: userId});
+        if (!userExists) {
+            return res.status(404).json({message: "User not found"});
         }
 
         // Ensure book stock is available
@@ -20,15 +26,19 @@ module.exports.addToCart = async (req, res) => {
         book.quantity -= quantity;
         await book.save();
 
-        // Update the user's cart array using findOneAndUpdate
-        const updatedUser = await User.findOneAndUpdate(
-            {_id: userId},
-            {$push: {cart: {bookId, quantity}}},
+        // If the book is already in the cart, raise that line's quantity;
+        // otherwise add a new line. This keeps one cart line per book.
+        let updatedUser = await User.findOneAndUpdate(
+            {_id: userId, 'cart.bookId': bookId},
+            {$inc: {'cart.$.quantity': quantity}},
             {new: true} // Return the updated document
         );
-
         if (!updatedUser) {
-            return res.status(404).json({message: "User not found"});
+            updatedUser = await User.findOneAndUpdate(
+                {_id: userId},
+                {$push: {cart: {bookId, quantity}}},
+                {new: true}
+            );
         }
 
         return res.status(200).json({message: "Book added to cart successfully", user: updatedUser});
