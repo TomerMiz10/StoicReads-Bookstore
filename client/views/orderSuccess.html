@@ -8,10 +8,14 @@
     <title>Success - Purchase Made!</title>
     <link rel="shortcut icon" href="../images/stoicIcon.svg" type="image/x-icon">
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/orderSuccess.css">
 </head>
 
 <body>
-<a class="nav-link fs-4" href="index.html">Go back</a>
+<a class="nav-link fs-4" href="index.html">Back to the shop</a>
 <div class="container mt-5">
     <div class="jumbotron text-center">
         <h1 class="display-4">Purchase Successful!</h1>
@@ -19,6 +23,7 @@
         <hr>
         <p>Want to share your excitement with your friends on Facebook?</p>
         <button onclick="  handlePostToFacebook()" class="btn btn-primary" type="button">Share on Facebook!</button>
+        <p class="order-links">See this order in <a href="userProfile.html">your profile</a>, or <a href="index.html">keep browsing</a>.</p>
     </div>
 </div>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
