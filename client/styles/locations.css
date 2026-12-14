@@ -44,13 +44,15 @@ main {
     color: var(--ink);
 }
 
-/* City choices */
+/* City choices. Scoped with .options on purpose: the navbar script injects a
+   second copy of Bootstrap after this stylesheet, and its .btn:focus rule
+   (outline: 0 plus a faint blue glow) would otherwise win at equal specificity. */
 .options {
     margin: 1.25rem 0 1.75rem !important;
     text-align: left !important;
 }
 
-.location_btn {
+.options .location_btn {
     margin: 0 0.5rem 0.5rem 0;
     padding: 0.55rem 1.4rem;
     background-color: transparent !important;
@@ -61,15 +63,15 @@ main {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.location_btn:hover,
-.location_btn:focus,
-.location_btn:active {
+.options .location_btn:hover,
+.options .location_btn:focus,
+.options .location_btn:active {
     background-color: var(--ink) !important;
     border-color: var(--ink) !important;
     color: var(--parchment) !important;
 }
 
-.location_btn:focus-visible {
+.options .location_btn:focus-visible {
     outline: 3px solid var(--bronze);
     outline-offset: 3px;
     box-shadow: none;
@@ -86,7 +88,7 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .location_btn {
+    .options .location_btn {
         transition: none;
     }
 }
